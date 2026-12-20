@@ -1,0 +1,225 @@
+[
+  {
+    "id": "all-from-9-last-from-10",
+    "title": "All from 9, last from 10",
+    "category": "vedic-math",
+    "difficulty": 1,
+    "tags": ["subtraction", "complements", "powers-of-ten"],
+    "statement": "To subtract from $100, 1000, 10000, \\ldots$: subtract every digit from 9 except the last, which you subtract from 10.",
+    "examples": [
+      { "prompt": "1000 - 673", "work": "(9-6)(9-7)(10-3)", "answer": "327" },
+      { "prompt": "10000 - 6082", "work": "(9-6)(9-0)(9-8)(10-2)", "answer": "3918" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "The complement of $n$ to $10^k$ is $10^k - n$. Borrowing once from the leading 1 turns every digit into a 9, except the units digit which becomes a 10: $(999\\ldots9 + 1) - n$." }
+    ],
+    "pitfalls": ["Handle internal zeros carefully: $1000 - 608 = 392$."],
+    "related": ["subtract-by-rounding", "multiply-near-100"],
+    "source": "Vedic mathematics, Ekanyunena Purvena style"
+  },
+  {
+    "id": "crosswise-two-digit",
+    "title": "Two-digit multiplication, crosswise",
+    "category": "vedic-math",
+    "difficulty": 1,
+    "tags": ["multiplication", "vedic"],
+    "statement": "For $(10a+b)(10c+d)$: compute $ac$, then $ad+bc$, then $bd$, carrying from the right.",
+    "examples": [
+      { "prompt": "23 \\times 41", "work": "8 \\mid 2+12 \\mid 3 = 8 \\mid 14 \\mid 3", "answer": "943" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$(10a+b)(10c+d) = 100ac + 10(ad+bc) + bd$: the digits of the answer are exactly the three products, with carries." },
+      { "title": "The carry", "body": "Process right to left: units $bd$, tens $ad+bc$ plus carry, hundreds $ac$ plus carry." }
+    ],
+    "related": ["mult-by-11", "vertically-crosswise-three-digit"]
+  },
+  {
+    "id": "vertically-crosswise-three-digit",
+    "title": "Three-digit multiplication, vertically and crosswise",
+    "category": "vedic-math",
+    "difficulty": 2,
+    "tags": ["multiplication", "vedic"],
+    "statement": "For $(100a+10b+c)(100d+10e+f)$, the coefficient of $10^k$ is the sum of products of digits whose positions add to $k$: $cf$, then $bf+ce$, then $af+be+cd$, then $ae+bd$, then $ad$.",
+    "examples": [
+      { "prompt": "123 \\times 456", "work": "1 \\cdot 4 \\mid 1\\cdot5+2\\cdot4 \\mid 1\\cdot6+2\\cdot5+3\\cdot4 \\mid 2\\cdot6+3\\cdot5 \\mid 3\\cdot6", "answer": "56088" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "It is polynomial multiplication in base 10: the coefficient of $10^k$ collects every pair of digits whose place values add to $k$. Then carry." }
+    ],
+    "related": ["crosswise-two-digit", "all-ones-multiplication"]
+  },
+  {
+    "id": "1089-trick",
+    "title": "The 1089 trick",
+    "category": "recreational",
+    "difficulty": 1,
+    "tags": ["magic", "digits", "algebra"],
+    "statement": "Pick a three-digit number whose first digit exceeds its last. Reverse it and subtract. Reverse the result and add. You always get 1089.",
+    "examples": [
+      { "prompt": "321", "work": "321 - 123 = 198; \\; 198 + 891", "answer": "1089" },
+      { "prompt": "752", "work": "752 - 257 = 495; \\; 495 + 594", "answer": "1089" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Write the number as $100a+10b+c$ with $a>c$. Subtracting its reverse gives $99(a-c) = 100d + 90 + (10-d)$ where $d = a-c-1$; reversing and adding gives $1089$." }
+    ],
+    "related": ["kaprekar-6174", "missing-digit-9"]
+  },
+  {
+    "id": "kaprekar-6174",
+    "title": "Kaprekar's 6174",
+    "category": "recreational",
+    "difficulty": 1,
+    "tags": ["digits", "iteration"],
+    "statement": "Take a four-digit number with at least two distinct digits, sort its digits descending and ascending, subtract, and repeat. You reach 6174 within seven steps.",
+    "examples": [
+      { "prompt": "3524", "work": "5432-2345=3087; \\; 8730-0378=8352; \\; 8532-2358=6174", "answer": "6174" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Each step preserves divisibility by 9 (a digit rearrangement has the same digit sum). There are only finitely many states, and 6174 is a fixed point: $7641-1467 = 6174$. The subtlety is that every other reachable state flows into it." }
+    ],
+    "pitfalls": ["Repdigits like 1111 collapse to 0000 and never reach 6174."],
+    "related": ["1089-trick", "casting-out-nines"]
+  },
+  {
+    "id": "missing-digit-9",
+    "title": "Read a crossed-out digit",
+    "category": "recreational",
+    "difficulty": 1,
+    "tags": ["magic", "mod-9"],
+    "statement": "Write a number, rearrange its digits, subtract the smaller from the larger, cross out one digit, and read the rest aloud. The crossed digit is $9 - (\\text{digit sum of the rest} \\bmod 9)$ (with 9 instead of 0).",
+    "examples": [
+      { "prompt": "7524 - 2457 = 5067, cross out 6", "work": "5+0+7 = 12 \\equiv 3", "answer": "9 - 3 = 6" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "A number and any rearrangement have the same digit sum, so the difference is divisible by 9. The remaining digits' sum reveals which digit is missing mod 9." }
+    ],
+    "related": ["casting-out-nines", "1089-trick"]
+  },
+  {
+    "id": "doomsday-weekday",
+    "title": "Weekday of any date (Doomsday)",
+    "category": "recreational",
+    "difficulty": 3,
+    "tags": ["calendar", "mod-7"],
+    "statement": "Every year has a 'doomsday' weekday shared by 4/4, 6/6, 8/8, 10/10, 12/12, 5/9, 9/5, 7/11, 11/7, 3/14, and 2/28 (2/29 in leap years). For a year $19yy$ or $20yy$: doomsday $= (yy + \\lfloor yy/4 \\rfloor + \\text{anchor}) \\bmod 7$, with anchors Wednesday (1900s) and Tuesday (2000s).",
+    "examples": [
+      { "prompt": "2026-12-12", "work": "26 + 6 + 2 = 34 \\equiv 6", "answer": "\\text{Saturday}" },
+      { "prompt": "2026-07-04", "work": "\\text{doomsday Sat}; \\; 7/11 \\text{ is Sat, so } 7/4", "answer": "\\text{Saturday}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "The calendar is periodic: each year shifts by 1 (or 2 after a leap year), and the leap rule keeps the average shift at $\\frac54$ days per year. Counting from a known anchor gives the weekday of all doomsday dates." },
+      { "title": "Finding a date", "body": "Find the nearest doomsday date, then walk forward or back. In 2026, 7/11 is Saturday, so 7/4 is also Saturday." }
+    ],
+    "related": ["leap-year-check", "same-calendar-year"]
+  },
+  {
+    "id": "leap-year-check",
+    "title": "Is it a leap year?",
+    "category": "recreational",
+    "difficulty": 1,
+    "tags": ["calendar", "divisibility"],
+    "statement": "A year is a leap year if divisible by 4, except centuries, which must be divisible by 400.",
+    "examples": [
+      { "prompt": "2024", "work": "24 \\div 4", "answer": "\\text{Leap}" },
+      { "prompt": "2100", "work": "\\text{century, not divisible by } 400", "answer": "\\text{Common}" },
+      { "prompt": "2000", "work": "2000 \\div 400", "answer": "\\text{Leap}" }
+    ],
+    "tutorial": [
+      { "title": "Why the exceptions", "body": "A tropical year is about 365.2422 days. A 4-year rule overshoots slightly, so centuries skip the leap day unless divisible by 400." }
+    ],
+    "related": ["doomsday-weekday", "same-calendar-year"]
+  },
+  {
+    "id": "repunit-37",
+    "title": "The 37 × 3 = 111 trick",
+    "category": "calculator-tricks",
+    "difficulty": 1,
+    "tags": ["repunits", "multiplication"],
+    "statement": "$37 \\times 3 = 111$, so $37 \\times 3k = \\overline{kkk}$ for $k = 1, \\ldots, 9$.",
+    "examples": [
+      { "prompt": "37 \\times 15", "work": "15 = 3 \\times 5", "answer": "555" },
+      { "prompt": "37 \\times 27", "work": "27 = 3 \\times 9", "answer": "999" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$37 \\times 3k = 111k = k \\cdot 111$, which is the three-digit repdigit." },
+      { "title": "Decimal curiosity", "body": "$\\frac{1}{37} = 0.\\overline{027}$, so multiples of $\\frac{1}{37}$ cycle through 027, 054, 081, ..." }
+    ],
+    "related": ["all-ones-multiplication", "1089-trick"]
+  },
+  {
+    "id": "all-ones-multiplication",
+    "title": "Squares of repunits",
+    "category": "calculator-tricks",
+    "difficulty": 2,
+    "tags": ["repunits", "squares", "patterns"],
+    "statement": "For up to nine 1s, $(11\\ldots1)^2$ is a palindrome pyramid: $123\\ldots n \\ldots 321$.",
+    "examples": [
+      { "prompt": "1111^2", "work": "\\text{four 1s}", "answer": "1234321" },
+      { "prompt": "111111^2", "work": "\\text{six 1s}", "answer": "12345654321" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "The product counts pairs of digit positions with a given sum: the coefficient of $10^k$ is the number of ways to choose two positions adding to $k$, which rises to $n$ and then falls. Past $n=9$ the coefficients carry and the pattern breaks." }
+    ],
+    "related": ["repunit-37", "vertically-crosswise-three-digit"]
+  },
+  {
+    "id": "fibonacci-sum",
+    "title": "Sum of Fibonacci numbers",
+    "category": "recreational",
+    "difficulty": 2,
+    "tags": ["fibonacci", "series"],
+    "statement": "$F_1 + F_2 + \\cdots + F_n = F_{n+2} - 1$.",
+    "examples": [
+      { "prompt": "1+1+2+3+5+8", "work": "F_8 - 1 = 21 - 1", "answer": "20" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "By induction, or by telescoping with $F_k = F_{k+2} - F_{k+1}$: each term cancels the next." }
+    ],
+    "related": ["geometric-series", "fibonacci-miles"]
+  },
+  {
+    "id": "collatz",
+    "title": "The Collatz curiosity",
+    "category": "recreational",
+    "difficulty": 1,
+    "tags": ["iteration", "conjecture"],
+    "statement": "If $n$ is even, halve it; if odd, replace it by $3n+1$. Repeating always seems to reach 1 (unproven).",
+    "examples": [
+      { "prompt": "7", "work": "22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2", "answer": "1" }
+    ],
+    "tutorial": [
+      { "title": "Why it is interesting", "body": "The rule is simple but the stopping times look chaotic. 27 takes 111 steps and peaks above 9000. Nobody has proved that every start reaches 1." }
+    ],
+    "related": ["parity-invariant"]
+  },
+  {
+    "id": "dice-prediction",
+    "title": "Predict two dice",
+    "category": "recreational",
+    "difficulty": 1,
+    "tags": ["magic", "algebra"],
+    "statement": "Roll two dice. Multiply the first by 2, add 5, multiply by 5, add the second, subtract 25. The two-digit result reads off the dice.",
+    "examples": [
+      { "prompt": "\\text{Dice } 3, 4", "work": "((2 \\cdot 3 + 5) \\cdot 5 + 4) - 25 = 34", "answer": "3 \\text{ and } 4" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$((2a+5) \\cdot 5 + b) - 25 = 10a + b$: the tens digit is the first die, the units digit the second. It is a base-10 encoding disguised as arithmetic." }
+    ],
+    "related": ["1089-trick"]
+  },
+  {
+    "id": "same-calendar-year",
+    "title": "When does a calendar repeat?",
+    "category": "recreational",
+    "difficulty": 2,
+    "tags": ["calendar", "mod-7"],
+    "statement": "A year's calendar repeats after 6, 11 or 28 years, depending on leap years: 6 years works when exactly one leap year intervenes, 11 when three do, 28 in the long run.",
+    "examples": [
+      { "prompt": "2025", "work": "2025 \\to 2031 \\text{ (one leap day in between)}", "answer": "2031" }
+    ],
+    "tutorial": [
+      { "title": "Why those numbers", "body": "The weekday shift over $k$ years is $k + \\text{(leap years)}$, which must be a multiple of 7. For $k=6$: $6+1=7$. For $k=11$: $11+3=14$. For $k=28$: $28+7=35$." }
+    ],
+    "related": ["doomsday-weekday", "leap-year-check"]
+  }
+]

@@ -1,0 +1,224 @@
+[
+  {
+    "id": "divisibility-by-3",
+    "title": "Divisibility by 3",
+    "category": "number-theory",
+    "difficulty": 1,
+    "tags": ["divisibility", "digit-sum"],
+    "statement": "$n$ is divisible by 3 exactly when its digit sum is divisible by 3.",
+    "examples": [
+      { "prompt": "\\text{Is } 471 \\text{ divisible by } 3?", "work": "4+7+1 = 12", "answer": "\\text{Yes}" },
+      { "prompt": "\\text{Is } 1001 \\text{ divisible by } 3?", "work": "1+0+0+1 = 2", "answer": "\\text{No}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Since $10 \\equiv 1 \\pmod 3$, every power of ten is $1 \\bmod 3$, so $n$ and its digit sum are congruent mod 3." }
+    ],
+    "related": ["divisibility-by-9", "casting-out-nines"],
+    "practice": { "generator": "divisibility3" }
+  },
+  {
+    "id": "divisibility-by-9",
+    "title": "Divisibility by 9",
+    "category": "number-theory",
+    "difficulty": 1,
+    "tags": ["divisibility", "digit-sum"],
+    "statement": "$n$ is divisible by 9 exactly when its digit sum is divisible by 9. The same test works for 3.",
+    "examples": [
+      { "prompt": "\\text{Is } 7326 \\text{ divisible by } 9?", "work": "7+3+2+6 = 18", "answer": "\\text{Yes}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$10 \\equiv 1 \\pmod 9$, so $n \\equiv$ digit sum $\\pmod 9$." }
+    ],
+    "related": ["divisibility-by-3", "casting-out-nines", "digital-root"]
+  },
+  {
+    "id": "divisibility-by-11",
+    "title": "Divisibility by 11",
+    "category": "number-theory",
+    "difficulty": 2,
+    "tags": ["divisibility", "alternating-sum"],
+    "statement": "Alternate adding and subtracting digits; $n$ is divisible by 11 exactly when the result is divisible by 11.",
+    "examples": [
+      { "prompt": "\\text{Is } 918082 \\text{ divisible by } 11?", "work": "9-1+8-0+8-2 = 22", "answer": "\\text{Yes}" },
+      { "prompt": "\\text{Is } 12345 \\text{ divisible by } 11?", "work": "1-2+3-4+5 = 3", "answer": "\\text{No}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Since $10 \\equiv -1 \\pmod{11}$, the powers of ten alternate $1, -1, 1, -1$; the alternating digit sum is $n \\bmod 11$." }
+    ],
+    "related": ["divisibility-by-9", "mod-9-clock"]
+  },
+  {
+    "id": "divisibility-by-7",
+    "title": "Divisibility by 7",
+    "category": "number-theory",
+    "difficulty": 2,
+    "tags": ["divisibility"],
+    "statement": "Double the last digit and subtract it from the rest; repeat. The number is divisible by 7 exactly when the result is 0 or a multiple of 7.",
+    "examples": [
+      { "prompt": "\\text{Is } 203 \\text{ divisible by } 7?", "work": "20 - 2 \\cdot 3 = 14", "answer": "\\text{Yes}" },
+      { "prompt": "\\text{Is } 1001 \\text{ divisible by } 7?", "work": "100 - 2 = 98 \\to 9 - 16 = -7", "answer": "\\text{Yes}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Let $n = 10a + b$. Then $n \\equiv 3a + b \\pmod 7$. Multiply by 5 (the inverse of 3 mod 7): $3a + b \\equiv 0 \\iff a + 5b \\equiv 0 \\iff a - 2b \\equiv 0$. So $a - 2b$ is divisible by 7 exactly when $n$ is." }
+    ],
+    "related": ["divisibility-by-11"]
+  },
+  {
+    "id": "divisibility-by-4-and-8",
+    "title": "Divisibility by 4 and 8",
+    "category": "number-theory",
+    "difficulty": 1,
+    "tags": ["divisibility", "last-digits"],
+    "statement": "Look only at the last two digits for 4, and the last three for 8.",
+    "examples": [
+      { "prompt": "\\text{Is } 3716 \\text{ divisible by } 4?", "work": "16 = 4 \\times 4", "answer": "\\text{Yes}" },
+      { "prompt": "\\text{Is } 5712 \\text{ divisible by } 8?", "work": "712 = 8 \\times 89", "answer": "\\text{Yes}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$100$ is divisible by 4 and $1000$ by 8, so all higher digits vanish mod 4 or 8." }
+    ],
+    "related": ["divisibility-by-3"]
+  },
+  {
+    "id": "casting-out-nines",
+    "title": "Casting out nines",
+    "category": "number-theory",
+    "difficulty": 2,
+    "tags": ["checksum", "mod-9", "verification"],
+    "statement": "Reduce every number to its digit sum mod 9. An exact arithmetic identity must still hold mod 9; if it does not, the answer is wrong.",
+    "examples": [
+      { "prompt": "123 \\times 45 = 5535?", "work": "6 \\times 9 \\equiv 0, \\; 5+5+3+5 = 18 \\equiv 0", "answer": "\\text{Consistent}" },
+      { "prompt": "123 \\times 45 = 5530?", "work": "0 \\text{ vs } 13 \\equiv 4", "answer": "\\text{Wrong}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Two numbers that are equal have equal remainders mod 9. The check cannot prove an answer right (digit transpositions can survive), but it catches most slips." },
+      { "title": "Fast digit sum", "body": "Cross out 9s and any digits summing to 9 as you go: for 5535, $5+5+3+5=18\\to 9\\to 0$." }
+    ],
+    "related": ["divisibility-by-9", "digital-root", "sanity-check-magnitude"],
+    "practice": { "generator": "castOutNines" }
+  },
+  {
+    "id": "digital-root",
+    "title": "Digital root",
+    "category": "number-theory",
+    "difficulty": 1,
+    "tags": ["digit-sum", "mod-9"],
+    "statement": "The digital root is the repeated digit sum, equal to $1 + (n-1) \\bmod 9$ for $n > 0$ (with 9 instead of 0).",
+    "examples": [
+      { "prompt": "\\text{Digital root of } 98765", "work": "9+8+7+6+5 = 35 \\to 8", "answer": "8" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Each digit sum preserves the value mod 9, and the process ends at a single digit; the only single digit congruent to $n$ mod 9 (except 0) is the digital root." }
+    ],
+    "related": ["casting-out-nines", "divisibility-by-9", "mod-9-clock"]
+  },
+  {
+    "id": "gcd-euclid",
+    "title": "GCD by Euclid's algorithm",
+    "category": "number-theory",
+    "difficulty": 1,
+    "tags": ["gcd", "algorithm"],
+    "statement": "$\\gcd(a,b) = \\gcd(b, a \\bmod b)$, repeated until the remainder is 0.",
+    "examples": [
+      { "prompt": "\\gcd(1071, 462)", "work": "1071 = 2 \\cdot 462 + 147; \\; 462 = 3 \\cdot 147 + 21; \\; 147 = 7 \\cdot 21", "answer": "21" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Any common divisor of $a$ and $b$ also divides $a - qb$, the remainder, and vice versa. So the pair $(a,b)$ and $(b, a \\bmod b)$ share exactly the same common divisors, including the greatest one." }
+    ],
+    "related": ["luhn-check-digit"]
+  },
+  {
+    "id": "luhn-check-digit",
+    "title": "The Luhn check digit",
+    "category": "number-theory",
+    "difficulty": 3,
+    "tags": ["checksum", "mod-10", "cards"],
+    "statement": "From the right, double every second digit (subtract 9 if the result exceeds 9), sum all digits, and the total must be a multiple of 10.",
+    "examples": [
+      { "prompt": "79927398713", "work": "7+18-9+9+4+7+6+9+7+2+3 = 70", "answer": "\\text{Valid}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "It is a mod-10 checksum with alternating weights 2 and 1; the 'subtract 9' is the same as summing the doubled digits, which preserves the value mod 10. It catches all single-digit errors and most transpositions." }
+    ],
+    "related": ["casting-out-nines", "gcd-euclid"]
+  },
+  {
+    "id": "mod-9-clock",
+    "title": "The mod-9 clock",
+    "category": "number-theory",
+    "difficulty": 2,
+    "tags": ["modular-arithmetic"],
+    "statement": "Remainders mod 9 wrap like hours on a clock: $8 + 4 \\equiv 3$, $7 \\times 5 \\equiv 8$. Replace each number by its digit sum first.",
+    "examples": [
+      { "prompt": "1234 \\times 9 \\bmod 9", "work": "1 \\times 0", "answer": "0" },
+      { "prompt": "876 \\times 543 \\bmod 9", "work": "3 \\times 3 = 9", "answer": "0" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Addition and multiplication are compatible with remainders: $(a \\bmod m) \\cdot (b \\bmod m) \\equiv ab \\pmod m$. Reducing first keeps the numbers tiny." }
+    ],
+    "related": ["casting-out-nines", "divisibility-by-11", "digital-root"]
+  },
+  {
+    "id": "last-digit-cycles",
+    "title": "Cycles of last digits",
+    "category": "number-theory",
+    "difficulty": 2,
+    "tags": ["powers", "mod-10"],
+    "statement": "Last digits of powers repeat with period at most 4: 2, 3, 7, 8 cycle with period 4; 4 and 9 with period 2; 5 and 6 are fixed.",
+    "examples": [
+      { "prompt": "3^{2026} \\bmod 10", "work": "2026 \\equiv 2 \\pmod 4; \\; 3^2 = 9", "answer": "9" },
+      { "prompt": "7^{99} \\bmod 10", "work": "99 \\equiv 3 \\pmod 4; \\; 7^3 = 343", "answer": "3" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "The last digit depends only on the exponent mod the cycle length, because multiplying by the base permutes the cycle. Reduce the exponent first." }
+    ],
+    "related": ["mod-9-clock"]
+  },
+  {
+    "id": "parity-invariant",
+    "title": "Parity invariants",
+    "category": "logic",
+    "difficulty": 2,
+    "tags": ["parity", "invariant", "proof"],
+    "statement": "Find a quantity that never changes parity under the allowed moves; it then rules out configurations with the wrong parity.",
+    "examples": [
+      { "prompt": "\\text{Sum of 1..100}", "work": "\\frac{100 \\cdot 101}{2}", "answer": "5050, \\text{ even}" },
+      { "prompt": "\\text{Can 15 odd numbers sum to 0?}", "work": "\\text{odd count of odds is odd}", "answer": "\\text{No}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Parity is preserved by adding even numbers; if a target has a different parity from every reachable state, it is unreachable. The same style of argument works with colorings and mod 3 invariants." }
+    ],
+    "related": ["pigeonhole", "mod-9-clock"]
+  },
+  {
+    "id": "pigeonhole",
+    "title": "Pigeonhole principle",
+    "category": "logic",
+    "difficulty": 2,
+    "tags": ["proof", "counting"],
+    "statement": "If $n + 1$ objects are placed into $n$ boxes, some box holds at least two. More generally, some box holds at least $\\lceil N/k \\rceil$ objects when $N$ items fill $k$ boxes.",
+    "examples": [
+      { "prompt": "\\text{Any 13 people}", "work": "\\text{At least } \\lceil 13/12 \\rceil = 2 \\text{ share a birth month}", "answer": "\\text{Yes}" },
+      { "prompt": "\\text{5 points in a unit square}", "work": "\\text{Split into 4 quadrants}", "answer": "2 \\text{ within } \\frac{\\sqrt2}{2}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "If every box held at most one object, there would be at most $n$ objects. The art is choosing the boxes so that two objects in one box give what you want." }
+    ],
+    "related": ["parity-invariant", "birthday-problem"]
+  },
+  {
+    "id": "divisibility-by-6-and-12",
+    "title": "Divisibility by 6 and 12",
+    "category": "number-theory",
+    "difficulty": 1,
+    "tags": ["divisibility", "combining-tests"],
+    "statement": "6 = 2 × 3, so test evenness and divisibility by 3. 12 = 3 × 4, so test divisibility by 3 and by 4.",
+    "examples": [
+      { "prompt": "\\text{Is } 4716 \\text{ divisible by } 12?", "work": "4+7+1+6 = 18 \\;\\text{and}\\; 16 \\div 4", "answer": "\\text{Yes}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "When the factors are coprime, divisibility by both implies divisibility by the product. Do not combine 4 with 8 the same way (they share a factor 4): test the last three digits instead." }
+    ],
+    "related": ["divisibility-by-3", "divisibility-by-4-and-8"]
+  }
+]

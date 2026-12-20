@@ -1,0 +1,235 @@
+[
+  {
+    "id": "sum-consecutive",
+    "title": "Sum consecutive numbers",
+    "category": "algebra",
+    "difficulty": 1,
+    "tags": ["series", "triangular-numbers"],
+    "statement": "$1 + 2 + \\cdots + n = \\frac{n(n+1)}{2}$.",
+    "examples": [
+      { "prompt": "1 + \\cdots + 100", "work": "\\frac{100 \\cdot 101}{2}", "answer": "5050" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Write the sum forwards and backwards and add columnwise: each column totals $n+1$, and there are $n$ of them, so twice the sum is $n(n+1)$." }
+    ],
+    "related": ["sum-odd-numbers", "triangle-number", "average-consecutive"],
+    "practice": { "generator": "sumConsecutive" }
+  },
+  {
+    "id": "sum-odd-numbers",
+    "title": "Sum of the first odd numbers",
+    "category": "algebra",
+    "difficulty": 1,
+    "tags": ["series", "squares"],
+    "statement": "$1 + 3 + 5 + \\cdots + (2n-1) = n^2$.",
+    "examples": [
+      { "prompt": "1 + 3 + 5 + 7 + 9", "work": "5^2", "answer": "25" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Each odd number is the difference between consecutive squares: $(2k-1) = k^2 - (k-1)^2$. The sum telescopes to $n^2$." },
+      { "title": "Picture it", "body": "Adding the $k$-th odd number grows a square from $(k-1)^2$ to $k^2$ by adding an L-shaped border of $2k-1$ cells." }
+    ],
+    "related": ["sum-consecutive", "geometric-series"]
+  },
+  {
+    "id": "expand-binomial-square",
+    "title": "Expand a binomial square",
+    "category": "algebra",
+    "difficulty": 1,
+    "tags": ["identities", "binomial"],
+    "statement": "$(a+b)^2 = a^2 + 2ab + b^2$ and $(a-b)^2 = a^2 - 2ab + b^2$.",
+    "examples": [
+      { "prompt": "(x+3)^2", "work": "x^2 + 6x + 9", "answer": "x^2 + 6x + 9" },
+      { "prompt": "(2x-5)^2", "work": "4x^2 - 20x + 25", "answer": "4x^2 - 20x + 25" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Multiply $(a+b)(a+b)$ term by term: $a^2 + ab + ba + b^2$. The cross terms combine to $2ab$." },
+      { "title": "Common slip", "body": "$(a+b)^2 \\neq a^2 + b^2$; the cross term is the point." }
+    ],
+    "related": ["expand-binomial-cube", "difference-of-squares", "complete-the-square"]
+  },
+  {
+    "id": "expand-binomial-cube",
+    "title": "Expand a binomial cube",
+    "category": "algebra",
+    "difficulty": 2,
+    "tags": ["identities", "binomial"],
+    "statement": "$(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$.",
+    "examples": [
+      { "prompt": "(x+2)^3", "work": "x^3 + 6x^2 + 12x + 8", "answer": "x^3 + 6x^2 + 12x + 8" }
+    ],
+    "tutorial": [
+      { "title": "Why the coefficients", "body": "The coefficients $1,3,3,1$ are row 3 of Pascal's triangle: choosing $a$ or $b$ from each of three factors gives $\\binom{3}{k}$ ways to pick $k$ copies of $b$." }
+    ],
+    "related": ["expand-binomial-square"]
+  },
+  {
+    "id": "foil-fast",
+    "title": "Multiply two binomials (FOIL)",
+    "category": "algebra",
+    "difficulty": 1,
+    "tags": ["products", "polynomials"],
+    "statement": "$(ax+b)(cx+d) = acx^2 + (ad+bc)x + bd$: first, outer, inner, last.",
+    "examples": [
+      { "prompt": "(2x+3)(4x-5)", "work": "8x^2 - 10x + 12x - 15", "answer": "8x^2 + 2x - 15" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "It is the distributive law applied twice; FOIL is just a checklist that no term is missed." },
+      { "title": "Check the middle term", "body": "The $x$ coefficient is $ad + bc$; a common error is to multiply only one cross pair." }
+    ],
+    "related": ["expand-binomial-square", "quadratic-discriminant"]
+  },
+  {
+    "id": "geometric-series",
+    "title": "Finite geometric series",
+    "category": "algebra",
+    "difficulty": 2,
+    "tags": ["series"],
+    "statement": "$1 + r + r^2 + \\cdots + r^n = \\frac{r^{n+1}-1}{r-1}$ for $r \\neq 1$.",
+    "examples": [
+      { "prompt": "1 + 2 + 4 + \\cdots + 2^{10}", "work": "\\frac{2^{11}-1}{1}", "answer": "2047" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Multiply the sum by $r$ and subtract: almost every term cancels, leaving $rS - S = r^{n+1} - 1$." }
+    ],
+    "related": ["sum-consecutive", "sum-odd-numbers"]
+  },
+  {
+    "id": "triangle-number",
+    "title": "Triangular numbers",
+    "category": "algebra",
+    "difficulty": 1,
+    "tags": ["series", "counting"],
+    "statement": "The $n$-th triangular number is $T_n = \\frac{n(n+1)}{2}$; it counts handshakes among $n+1$ people, rows of bowling pins, and pairs from $n$ items.",
+    "examples": [
+      { "prompt": "T_{10}", "work": "\\frac{10 \\cdot 11}{2}", "answer": "55" }
+    ],
+    "tutorial": [
+      { "title": "Why it counts pairs", "body": "Choosing 2 from $n+1$ objects gives $\\binom{n+1}{2} = \\frac{(n+1)n}{2}$, the same formula as the sum $1+2+\\cdots+n$." }
+    ],
+    "related": ["sum-consecutive", "combinations-symmetry"]
+  },
+  {
+    "id": "quadratic-discriminant",
+    "title": "Read a quadratic from its discriminant",
+    "category": "algebra",
+    "difficulty": 2,
+    "tags": ["quadratics", "roots"],
+    "statement": "For $ax^2+bx+c=0$, $\\Delta = b^2-4ac$: $\\Delta>0$ gives two real roots, $\\Delta=0$ one, $\\Delta<0$ none. The roots are $\\frac{-b \\pm \\sqrt{\\Delta}}{2a}$ and sum to $-b/a$, product to $c/a$.",
+    "examples": [
+      { "prompt": "x^2 - 5x + 6", "work": "\\Delta = 25 - 24 = 1", "answer": "\\text{roots } 2, 3" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Completing the square rewrites $ax^2+bx+c$ as $a(x + \\frac{b}{2a})^2 + \\frac{4ac-b^2}{4a}$; the sign of the leftover constant is the sign of $-\\Delta$." },
+      { "title": "Vieta's check", "body": "If you guess roots, verify their sum and product against $-b/a$ and $c/a$." }
+    ],
+    "related": ["complete-the-square", "foil-fast"]
+  },
+  {
+    "id": "complete-the-square",
+    "title": "Complete the square",
+    "category": "algebra",
+    "difficulty": 2,
+    "tags": ["quadratics", "vertex"],
+    "statement": "$x^2 + bx = (x + \\frac{b}{2})^2 - \\frac{b^2}{4}$; this reveals the vertex of a parabola and solves quadratics.",
+    "examples": [
+      { "prompt": "x^2 + 6x + 5", "work": "(x+3)^2 - 4", "answer": "\\text{vertex } (-3, -4)" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "You want a perfect square $(x+m)^2 = x^2 + 2mx + m^2$; matching $2m = b$ gives $m = b/2$, and you subtract $m^2$ to keep the value unchanged." }
+    ],
+    "related": ["quadratic-discriminant", "expand-binomial-square"]
+  },
+  {
+    "id": "rationalize-denominator",
+    "title": "Rationalize a denominator",
+    "category": "algebra",
+    "difficulty": 2,
+    "tags": ["radicals", "conjugates"],
+    "statement": "Multiply by the conjugate: $\\frac{1}{\\sqrt{a} + \\sqrt{b}} = \\frac{\\sqrt{a}-\\sqrt{b}}{a-b}$.",
+    "examples": [
+      { "prompt": "\\frac{1}{\\sqrt{5}+2}", "work": "\\frac{\\sqrt{5}-2}{5-4}", "answer": "\\sqrt{5}-2" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "The conjugate uses the difference of squares: $(\\sqrt a + \\sqrt b)(\\sqrt a - \\sqrt b) = a - b$, which removes the radicals from the denominator." }
+    ],
+    "related": ["difference-of-squares"]
+  },
+  {
+    "id": "pythagorean-triples",
+    "title": "Pythagorean triples to remember",
+    "category": "geometry",
+    "difficulty": 1,
+    "tags": ["triangles", "pythagoras"],
+    "statement": "Common integer right triangles: $3,4,5$; $5,12,13$; $8,15,17$; $7,24,25$; $20,21,29$. Multiples work too: $6,8,10$.",
+    "examples": [
+      { "prompt": "\\text{Legs } 9, 12", "work": "3 \\times (3,4,5)", "answer": "\\text{hypotenuse } 15" }
+    ],
+    "tutorial": [
+      { "title": "Why it helps", "body": "Recognizing a scaled triple lets you skip the square root entirely. Also useful: if two sides fit a triple, the third is immediate." },
+      { "title": "Generating more", "body": "For $m > n$: $m^2-n^2$, $2mn$, $m^2+n^2$ is always a triple. For $m=2,n=1$: $3,4,5$." }
+    ],
+    "related": ["midpoint-distance"]
+  },
+  {
+    "id": "triangle-area-shoelace",
+    "title": "Triangle area from coordinates",
+    "category": "geometry",
+    "difficulty": 2,
+    "tags": ["coordinates", "area", "shoelace"],
+    "statement": "For vertices $(x_1,y_1), (x_2,y_2), (x_3,y_3)$: $A = \\frac12 |x_1(y_2-y_3) + x_2(y_3-y_1) + x_3(y_1-y_2)|$.",
+    "examples": [
+      { "prompt": "(0,0), (4,0), (1,3)", "work": "\\frac12 |0 + 4(3-0) + 1(0-0)|", "answer": "6" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "It is the shoelace (surveyor's) formula: sum the cross products around the polygon and halve the absolute value. The sign tells you the orientation." }
+    ],
+    "related": ["midpoint-distance", "similar-triangles"]
+  },
+  {
+    "id": "midpoint-distance",
+    "title": "Midpoint and distance",
+    "category": "geometry",
+    "difficulty": 1,
+    "tags": ["coordinates"],
+    "statement": "Midpoint: $\\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}\\right)$. Distance: $\\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$.",
+    "examples": [
+      { "prompt": "(1,2) \\text{ to } (4,6)", "work": "\\sqrt{9 + 16}", "answer": "5" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "The horizontal and vertical gaps form a right triangle whose hypotenuse is the distance; the midpoint is the average of each coordinate." }
+    ],
+    "related": ["pythagorean-triples", "triangle-area-shoelace"]
+  },
+  {
+    "id": "similar-triangles",
+    "title": "Similar triangles scale everything",
+    "category": "geometry",
+    "difficulty": 1,
+    "tags": ["triangles", "scaling"],
+    "statement": "If two triangles have equal angles, all lengths scale by the same factor $k$, areas scale by $k^2$, and volumes of similar solids by $k^3$.",
+    "examples": [
+      { "prompt": "\\text{Sides } 3,4,5 \\text{ scaled by } 2.5", "work": "k = 2.5", "answer": "7.5, 10, 12.5" },
+      { "prompt": "\\text{Area factor for } k=3", "work": "3^2", "answer": "9" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Angles fix the shape; the scale factor fixes the size. Every length is multiplied by $k$, so a 2D area (a product of two lengths) gets $k^2$ and a 3D volume gets $k^3$." }
+    ],
+    "related": ["triangle-area-shoelace"]
+  },
+  {
+    "id": "slope-ratio",
+    "title": "Slope as a ratio, not a formula",
+    "category": "geometry",
+    "difficulty": 1,
+    "tags": ["coordinates", "lines"],
+    "statement": "Slope is rise over run: $m = \\frac{\\Delta y}{\\Delta x}$. Perpendicular slopes multiply to $-1$; parallel slopes are equal.",
+    "examples": [
+      { "prompt": "(2,3) \\to (5,9)", "work": "\\frac{9-3}{5-2}", "answer": "2" }
+    ],
+    "tutorial": [
+      { "title": "Why perpendicular slopes multiply to -1", "body": "Rotate a direction vector $(\\Delta x, \\Delta y)$ by 90° to get $(-\\Delta y, \\Delta x)$; the product of the slopes $\\frac{\\Delta y}{\\Delta x} \\cdot \\frac{\\Delta x}{-\\Delta y} = -1$." }
+    ],
+    "related": ["midpoint-distance"]
+  }
+]

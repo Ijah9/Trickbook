@@ -1,0 +1,215 @@
+[
+  {
+    "id": "square-near-100",
+    "title": "Square numbers near 100",
+    "category": "squares-estimation",
+    "difficulty": 2,
+    "tags": ["squares", "base", "carry"],
+    "statement": "For $N = 100 - d$: $N^2 = 100(100 - 2d) + d^2$. For $N = 100 + d$: $N^2 = 100(100 + 2d) + d^2$, carrying when $d^2 \\geq 100$.",
+    "examples": [
+      { "prompt": "97^2", "work": "(100 - 6) \\mid 09 = 94\\mid 09", "answer": "9409" },
+      { "prompt": "108^2", "work": "(100 + 16) \\mid 64 = 116\\mid 64", "answer": "11664" }
+    ],
+    "tutorial": [
+      { "title": "Derivation", "body": "$(100-d)^2 = 10000 - 200d + d^2 = 100(100-2d) + d^2$." },
+      { "title": "Carry", "body": "For $d \\geq 10$, $d^2$ has three digits; carry the hundreds into the left part. $88^2$: $100-24 = 76$ and $144$, so $76\\mid 144 \\Rightarrow 7744$." }
+    ],
+    "related": ["square-ending-in-5", "multiply-near-100", "expand-binomial-square"],
+    "practice": { "generator": "squareNear100" }
+  },
+  {
+    "id": "square-two-digit-split",
+    "title": "Square a two-digit number by splitting",
+    "category": "squares-estimation",
+    "difficulty": 2,
+    "tags": ["squares", "binomial"],
+    "statement": "Write $N = 10a + b$, then $N^2 = 100a^2 + 20ab + b^2$. Compute the three pieces and add.",
+    "examples": [
+      { "prompt": "47^2", "work": "1600 + 560 + 49", "answer": "2209" },
+      { "prompt": "63^2", "work": "3600 + 360 + 9", "answer": "3969" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$(10a+b)^2 = 100a^2 + 2 \\cdot 10a \\cdot b + b^2$. For $47$: $a=4, b=7$, so $1600 + 560 + 49$." },
+      { "title": "Shortcut version", "body": "Add the last digit to the number, multiply by the tens digit's ten, then add the square of the last digit: $(47+7) \\times 40 + 49 = 2160 + 49$." }
+    ],
+    "related": ["square-near-100", "expand-binomial-square"]
+  },
+  {
+    "id": "estimate-square-root",
+    "title": "Estimate a square root",
+    "category": "squares-estimation",
+    "difficulty": 2,
+    "tags": ["roots", "estimation", "linearization"],
+    "statement": "Find the nearest perfect square $a^2$, then $\\sqrt{a^2 + r} \\approx a + \\frac{r}{2a}$.",
+    "examples": [
+      { "prompt": "\\sqrt{50}", "work": "7 + \\frac{1}{14}", "answer": "\\approx 7.07" },
+      { "prompt": "\\sqrt{87}", "work": "9 + \\frac{6}{18}", "answer": "\\approx 9.33" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "This is one step of Newton's method or the tangent-line approximation of $\\sqrt{x}$ at $a^2$: $\\sqrt{x} \\approx a + \\frac{x - a^2}{2a}$." },
+      { "title": "Refine once", "body": "Average your estimate with $x/\\text{estimate}$ for a second step: $\\frac{7.07 + 50/7.07}{2} \\approx 7.071$." }
+    ],
+    "related": ["sanity-check-magnitude"]
+  },
+  {
+    "id": "benchmark-fractions",
+    "title": "Benchmark fractions and their decimals",
+    "category": "squares-estimation",
+    "difficulty": 1,
+    "tags": ["fractions", "decimals", "memory"],
+    "statement": "Memorize the sevenths and eighths: $\\frac17 \\approx 0.143$, $\\frac27 \\approx 0.286$, $\\frac37 \\approx 0.429$, $\\frac47 \\approx 0.571$, $\\frac57 \\approx 0.714$, $\\frac67 \\approx 0.857$; eighths are $0.125$ steps.",
+    "examples": [
+      { "prompt": "\\frac{5}{7} \\text{ as a decimal}", "work": "0.714\\ldots", "answer": "\\approx 0.714" },
+      { "prompt": "\\frac{3}{8}", "work": "3 \\times 0.125", "answer": "0.375" }
+    ],
+    "tutorial": [
+      { "title": "Why it helps", "body": "Sevenths cycle through the multiples of 142857. Knowing benchmarks lets you sanity-check calculator results and compare fractions instantly: $\\frac{5}{7}$ is a bit above $0.7$." }
+    ],
+    "related": ["estimate-square-root"]
+  },
+  {
+    "id": "fibonacci-miles",
+    "title": "Miles to kilometres with Fibonacci",
+    "category": "squares-estimation",
+    "difficulty": 1,
+    "tags": ["conversion", "fibonacci", "estimation"],
+    "statement": "Consecutive Fibonacci numbers approximate the mile/kilometre ratio: $1.609\\ldots \\approx \\varphi$. For a mileage that is (or is near) a Fibonacci number, the next Fibonacci number is the kilometre value.",
+    "examples": [
+      { "prompt": "5 \\text{ miles}", "work": "\\text{next Fibonacci after } 5", "answer": "\\approx 8 \\text{ km}" },
+      { "prompt": "34 \\text{ miles}", "work": "\\text{next is } 55", "answer": "\\approx 55 \\text{ km}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "The ratio of consecutive Fibonacci numbers tends to $\\varphi \\approx 1.618$, within 1% of $1.609$ by the time you reach 34 and 55." },
+      { "title": "Arbitrary distances", "body": "Split the distance into Fibonacci pieces: $50 = 34 + 13 + 3$, so $50$ miles $\\approx 55 + 21 + 5 = 81$ km (exact: 80.5)." }
+    ],
+    "related": ["temperature-conversion", "sanity-check-magnitude"]
+  },
+  {
+    "id": "temperature-conversion",
+    "title": "Celsius and Fahrenheit in your head",
+    "category": "squares-estimation",
+    "difficulty": 1,
+    "tags": ["conversion", "estimation"],
+    "statement": "$F = 2C + 30$ is a quick approximation; the exact formula is $F = \\frac{9}{5}C + 32$. Reverse with $C \\approx \\frac{F-30}{2}$.",
+    "examples": [
+      { "prompt": "20^\\circ C", "work": "2 \\times 20 + 30", "answer": "\\approx 70^\\circ F \\text{ (exact } 68)" },
+      { "prompt": "100^\\circ F", "work": "(100 - 30)/2", "answer": "\\approx 35^\\circ C \\text{ (exact } 37.8)" }
+    ],
+    "tutorial": [
+      { "title": "Why the approximation works", "body": "Exact $F = 1.8C + 32$. The shortcut uses $2C + 30$; the error is $0.2C - 2$, which is small near room temperature and grows in the extremes." }
+    ],
+    "related": ["fibonacci-miles"]
+  },
+  {
+    "id": "rule-of-72",
+    "title": "The rule of 72",
+    "category": "finance",
+    "difficulty": 1,
+    "tags": ["compound-interest", "estimation"],
+    "statement": "At annual growth rate $r\\%$, money doubles in about $\\frac{72}{r}$ years.",
+    "examples": [
+      { "prompt": "r = 6\\%", "work": "72/6", "answer": "\\approx 12 \\text{ years}" },
+      { "prompt": "r = 9\\%", "work": "72/9", "answer": "\\approx 8 \\text{ years}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Doubling needs $(1+r)^{t} = 2$, so $t = \\frac{\\ln 2}{\\ln(1+r)} \\approx \\frac{0.693}{r}$ for small $r$. Using percent, $t \\approx \\frac{69.3}{r}$; 72 is divisible by many small integers and slightly over-corrects at typical rates." },
+      { "title": "Exactness", "body": "The rule is most accurate around 8%; at 1% it underestimates (72 vs 69.7 years) and at 20% it overestimates slightly." }
+    ],
+    "related": ["percent-from-ten"]
+  },
+  {
+    "id": "fermi-estimation",
+    "title": "Fermi estimation",
+    "category": "squares-estimation",
+    "difficulty": 3,
+    "tags": ["estimation", "orders-of-magnitude"],
+    "statement": "Break an unknown quantity into factors you can estimate, keep each to one significant figure, and multiply. Errors tend to cancel.",
+    "examples": [
+      { "prompt": "\\text{Piano tuners in a city}", "work": "\\frac{(10^6 \\text{ people})(\\frac{1}{20} \\text{ households with a piano})(1 \\text{ tuning/year})}{250 \\text{ tunings/tuner/year}}", "answer": "\\approx 200" }
+    ],
+    "tutorial": [
+      { "title": "The method", "body": "Write the quantity as a product of ratios. Estimate each factor with round numbers. Track units so they cancel. The result is usually good to a factor of 2 or 3." },
+      { "title": "Sanity checks", "body": "Ask whether the answer is physically plausible: can 200 people each tune 250 pianos a year? That is about one a day, yes." }
+    ],
+    "related": ["sanity-check-magnitude"]
+  },
+  {
+    "id": "round-products",
+    "title": "Estimate products by rounding",
+    "category": "squares-estimation",
+    "difficulty": 1,
+    "tags": ["estimation", "multiplication"],
+    "statement": "Round each factor to one or two significant figures, multiply, and correct the error with the difference of squares when the roundings go opposite ways.",
+    "examples": [
+      { "prompt": "19 \\times 21", "work": "20^2 - 1^2", "answer": "399" },
+      { "prompt": "49 \\times 51", "work": "50^2 - 1", "answer": "2499" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$(a-d)(a+d) = a^2 - d^2$. Rounding both factors around a common centre gives an exact shortcut, not just an estimate." }
+    ],
+    "related": ["difference-of-squares"]
+  },
+  {
+    "id": "sanity-check-magnitude",
+    "title": "Sanity-check an answer's magnitude",
+    "category": "squares-estimation",
+    "difficulty": 1,
+    "tags": ["estimation", "checking"],
+    "statement": "Before trusting an exact answer, estimate it: count digits, check the leading digit, and check units. A result off by 10× or 100× is usually a decimal-point slip.",
+    "examples": [
+      { "prompt": "48 \\times 21 = 1008?", "work": "\\approx 50 \\times 20 = 1000", "answer": "\\text{plausible}" },
+      { "prompt": "0.03 \\times 200 = 6?", "work": "3\\% \\text{ of } 200 = 6", "answer": "\\text{plausible}" }
+    ],
+    "tutorial": [
+      { "title": "Three checks", "body": "1) Rough magnitude: round and multiply. 2) Last digit: unit digits must match. 3) Units and sign: does the result make physical sense?" }
+    ],
+    "related": ["fermi-estimation", "casting-out-nines"]
+  },
+  {
+    "id": "estimate-division",
+    "title": "Estimate quotients",
+    "category": "squares-estimation",
+    "difficulty": 1,
+    "tags": ["division", "estimation"],
+    "statement": "Round the divisor to something friendly and adjust: $\\frac{a}{b} \\approx \\frac{a}{b'}$ where $b'$ is close and easy, then correct in proportion.",
+    "examples": [
+      { "prompt": "487 / 23", "work": "\\frac{487}{23} \\approx \\frac{480}{24}", "answer": "\\approx 20 \\text{ (exact } 21.2)" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "If $b'$ is $\\varepsilon$ larger than $b$, the estimate is low by roughly the fraction $\\varepsilon/b$; for $23 \\to 24$ that is about 4%, so 20 becomes about 20.8." }
+    ],
+    "related": ["sanity-check-magnitude"]
+  },
+  {
+    "id": "tip-in-your-head",
+    "title": "Tip in your head",
+    "category": "finance",
+    "difficulty": 1,
+    "tags": ["percentages", "finance"],
+    "statement": "For 20%, move the decimal and double; for 15%, add half of that to 10%; for 18%, add 1% eight times or use 20% minus 2%.",
+    "examples": [
+      { "prompt": "\\text{18\\% of } 64", "work": "6.4 + 0.64 \\times 8", "answer": "\\approx 11.52" },
+      { "prompt": "\\text{15\\% of } 80", "work": "8 + 4", "answer": "12" }
+    ],
+    "tutorial": [
+      { "title": "The quickest split", "body": "10% is one decimal shift; 5% is half of that; 1% is another shift. Build the tip from 10%, 5% and 1% pieces and round to a friendly amount." }
+    ],
+    "related": ["percent-from-ten", "percent-swap"]
+  },
+  {
+    "id": "binomial-square-near",
+    "title": "Square near a round number",
+    "category": "squares-estimation",
+    "difficulty": 2,
+    "tags": ["squares", "binomial"],
+    "statement": "$(a \\pm d)^2 = a^2 \\pm 2ad + d^2$; pick $a$ as the nearest round number.",
+    "examples": [
+      { "prompt": "47^2", "work": "50^2 - 2 \\cdot 50 \\cdot 3 + 9", "answer": "2209" },
+      { "prompt": "102^2", "work": "10000 + 400 + 4", "answer": "10404" }
+    ],
+    "tutorial": [
+      { "title": "Why it is useful", "body": "Round squares are trivial (multiples of 10, 100). The correction $2ad$ is one multiplication and $d^2$ is tiny, so the work is mostly one easy product." }
+    ],
+    "related": ["square-near-100", "square-two-digit-split"]
+  }
+]

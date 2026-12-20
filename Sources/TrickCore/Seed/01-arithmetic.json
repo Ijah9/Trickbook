@@ -1,0 +1,241 @@
+[
+  {
+    "id": "mult-by-11",
+    "title": "Multiply by 11",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["multiplication", "digits", "carry"],
+    "statement": "To multiply $N$ by 11, keep the outer digits and insert the sums of neighbouring digits, carrying from the right.",
+    "examples": [
+      { "prompt": "43 \\times 11", "work": "4 \\mid 4+3 \\mid 3 = 4\\,7\\,3", "answer": "473" },
+      { "prompt": "87 \\times 11", "work": "8 \\mid 15 \\mid 7 \\Rightarrow 9\\,5\\,7", "answer": "957" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$11N = 10N + N$. Shifting $N$ one place left and adding it lines every digit up with its right neighbour, so each interior position holds a neighbour sum." },
+      { "title": "The carry", "body": "When a neighbour sum is 10 or more, carry one into the digit on its left, exactly as in ordinary addition." }
+    ],
+    "pitfalls": ["Forgetting the carry: $87 \\times 11 = 957$, not $8157$."],
+    "related": ["multiply-near-100", "crosswise-two-digit"],
+    "practice": { "generator": "mult11" }
+  },
+  {
+    "id": "multiply-by-5",
+    "title": "Multiply by 5",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["multiplication", "halving"],
+    "statement": "Halve the number, then multiply by 10: $N \\times 5 = \\frac{N}{2} \\times 10$. For odd $N$, halve the even part and add 5.",
+    "examples": [
+      { "prompt": "48 \\times 5", "work": "24 \\times 10", "answer": "240" },
+      { "prompt": "37 \\times 5", "work": "18 \\times 10 + 5", "answer": "185" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$5 = \\frac{10}{2}$, and halving is usually easier than multiplying by 5. For odd numbers, $37 = 36 + 1$, so $37 \\times 5 = 18 \\times 10 + 5$." }
+    ],
+    "related": ["multiply-by-25", "multiply-by-9"],
+    "practice": { "generator": "multiply5" }
+  },
+  {
+    "id": "multiply-by-9",
+    "title": "Multiply by 9",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["multiplication", "complement"],
+    "statement": "Multiply by 10 and subtract the number: $9N = 10N - N$.",
+    "examples": [
+      { "prompt": "47 \\times 9", "work": "470 - 47", "answer": "423" },
+      { "prompt": "123 \\times 9", "work": "1230 - 123", "answer": "1107" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$9 = 10 - 1$, so $9N = (10-1)N = 10N - N$. Multiplying by 10 is free, and subtracting is easier than multiplying." },
+      { "title": "Digit pattern", "body": "For a single digit $d$, $9d = 10(d-1) + (10-d)$: the tens digit is $d-1$ and the units digit is $10-d$. Their sum is always 9." }
+    ],
+    "related": ["multiply-by-5", "casting-out-nines"],
+    "practice": { "generator": "multiply9" }
+  },
+  {
+    "id": "multiply-by-25",
+    "title": "Multiply by 25",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["multiplication", "quarters"],
+    "statement": "Divide by 4, then multiply by 100: $25N = \\frac{N}{4} \\times 100$.",
+    "examples": [
+      { "prompt": "36 \\times 25", "work": "9 \\times 100", "answer": "900" },
+      { "prompt": "132 \\times 25", "work": "33 \\times 100", "answer": "3300" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$25 = \\frac{100}{4}$. Quartering is easy when the number is a multiple of 4; otherwise compute $\\frac{100N}{4}$ directly, e.g. $13 \\times 25 = \\frac{1300}{4} = 325$." }
+    ],
+    "related": ["multiply-by-5", "percent-from-ten"],
+    "practice": { "generator": "multiply25" }
+  },
+  {
+    "id": "square-ending-in-5",
+    "title": "Square a number ending in 5",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["squares", "digits"],
+    "statement": "If $N = 10k + 5$, then $N^2 = 100\\,k(k+1) + 25$: multiply the prefix by the next integer and append 25.",
+    "examples": [
+      { "prompt": "35^2", "work": "3 \\times 4 = 12 \\;\\Rightarrow\\; 1225", "answer": "1225" },
+      { "prompt": "85^2", "work": "8 \\times 9 = 72 \\;\\Rightarrow\\; 7225", "answer": "7225" }
+    ],
+    "tutorial": [
+      { "title": "Derivation", "body": "$(10k+5)^2 = 100k^2 + 100k + 25 = 100k(k+1) + 25$. So the last two digits are always 25 and the front is a product of consecutive integers." }
+    ],
+    "pitfalls": ["The final two digits are 25, not 5: $35^2 = 1225$."],
+    "related": ["square-near-100", "difference-of-squares"],
+    "practice": { "generator": "squareEnding5" }
+  },
+  {
+    "id": "difference-of-squares",
+    "title": "Difference of squares",
+    "category": "mental-arithmetic",
+    "difficulty": 2,
+    "tags": ["squares", "factoring", "products"],
+    "statement": "$a^2 - b^2 = (a-b)(a+b)$. It also turns products of nearby numbers into a square minus a small square.",
+    "examples": [
+      { "prompt": "53^2 - 47^2", "work": "(53-47)(53+47) = 6 \\times 100", "answer": "600" },
+      { "prompt": "98 \\times 102", "work": "100^2 - 2^2", "answer": "9996" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Expand $(a-b)(a+b) = a^2 + ab - ab - b^2 = a^2 - b^2$." },
+      { "title": "Using it for products", "body": "For numbers straddling a round value, write $98 \\times 102 = (100-2)(100+2) = 100^2 - 4$." }
+    ],
+    "related": ["square-near-100", "expand-binomial-square"],
+    "practice": { "generator": "differenceOfSquares" }
+  },
+  {
+    "id": "percent-from-ten",
+    "title": "Build percentages from 10%",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["percentages"],
+    "statement": "Find 10% by moving the decimal point, then combine: 5% is half of 10%, 20% is double, 15% is 10% + 5%, 25% is a quarter.",
+    "examples": [
+      { "prompt": "15\\% \\text{ of } 240", "work": "24 + 12", "answer": "36" },
+      { "prompt": "40\\% \\text{ of } 75", "work": "4 \\times 7.5", "answer": "30" }
+    ],
+    "tutorial": [
+      { "title": "The recipe", "body": "10% of $n$ is $n/10$. From there: 1% is a tenth of that, 5% is half of 10%, 20% is twice, 25% is $n/4$, 50% is $n/2$. Sum the pieces you need." }
+    ],
+    "related": ["percent-swap", "tip-in-your-head"],
+    "practice": { "generator": "percent" }
+  },
+  {
+    "id": "percent-swap",
+    "title": "Swap percentages",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["percentages", "commutativity"],
+    "statement": "$a\\%$ of $b$ equals $b\\%$ of $a$; pick whichever order is easier.",
+    "examples": [
+      { "prompt": "8\\% \\text{ of } 50", "work": "50\\% \\text{ of } 8", "answer": "4" },
+      { "prompt": "36\\% \\text{ of } 25", "work": "25\\% \\text{ of } 36 = 36/4", "answer": "9" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Both equal $\\frac{ab}{100}$, since $\\frac{a}{100} \\cdot b = \\frac{b}{100} \\cdot a$. Multiplication commutes." }
+    ],
+    "related": ["percent-from-ten"],
+    "source": "Common arithmetic folklore"
+  },
+  {
+    "id": "divide-by-5",
+    "title": "Divide by 5",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["division", "doubling"],
+    "statement": "Double the number and move the decimal point: $\\frac{N}{5} = \\frac{2N}{10}$.",
+    "examples": [
+      { "prompt": "340 / 5", "work": "680 / 10", "answer": "68" },
+      { "prompt": "47 / 5", "work": "94 / 10", "answer": "9.4" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Dividing by 5 is the same as multiplying by 2 and dividing by 10, because $\\frac{1}{5} = \\frac{2}{10}$." }
+    ],
+    "related": ["multiply-by-5", "multiply-by-25"]
+  },
+  {
+    "id": "double-and-halve",
+    "title": "Multiply by 4 or 8 by doubling",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["multiplication", "doubling"],
+    "statement": "$4N$ is $N$ doubled twice; $8N$ is $N$ doubled three times. To multiply by 16, double four times.",
+    "examples": [
+      { "prompt": "27 \\times 4", "work": "27 \\to 54 \\to 108", "answer": "108" },
+      { "prompt": "27 \\times 8", "work": "27 \\to 54 \\to 108 \\to 216", "answer": "216" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "$4 = 2^2$ and $8 = 2^3$, and doubling is the easiest arithmetic operation there is. The same idea handles $\\times 16$, $\\times 32$, and halving for division." }
+    ],
+    "related": ["multiply-by-5", "multiply-by-25"]
+  },
+  {
+    "id": "add-left-to-right",
+    "title": "Add left to right",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["addition", "place-value"],
+    "statement": "Add the largest place values first and keep a running total, instead of carrying right to left.",
+    "examples": [
+      { "prompt": "356 + 287", "work": "500 + 130 + 13", "answer": "643" }
+    ],
+    "tutorial": [
+      { "title": "Why it is faster", "body": "You say the answer's leading digits first and never hold a whole number in memory. The running total is $300+200=500$, then $50+80=130$, then $6+7=13$; add the three partial sums." }
+    ],
+    "related": ["subtract-by-rounding"]
+  },
+  {
+    "id": "subtract-by-rounding",
+    "title": "Subtract a round number, then correct",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["subtraction", "compensation"],
+    "statement": "To compute $a - b$, round $b$ up to $b'$, subtract $b'$, then add back $b' - b$.",
+    "examples": [
+      { "prompt": "612 - 398", "work": "612 - 400 + 2", "answer": "214" },
+      { "prompt": "1000 - 673", "work": "1000 - 700 + 27", "answer": "327" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Subtracting $b'$ instead of $b$ removes too much by $b' - b$, so add that back. Round numbers are much easier to subtract." }
+    ],
+    "related": ["add-left-to-right", "all-from-9-last-from-10"]
+  },
+  {
+    "id": "average-consecutive",
+    "title": "Average a run of consecutive numbers",
+    "category": "mental-arithmetic",
+    "difficulty": 1,
+    "tags": ["average", "sequences"],
+    "statement": "For an arithmetic sequence, the average is the average of the first and last terms: $\\frac{a + \\ell}{2}$. The sum is that average times the count.",
+    "examples": [
+      { "prompt": "\\text{Average of } 4,5,\\ldots,16", "work": "(4 + 16)/2", "answer": "10" },
+      { "prompt": "4 + 5 + \\cdots + 16", "work": "10 \\times 13", "answer": "130" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Pair the first with the last, the second with the second-to-last, and so on; every pair has the same sum. The average of the run is the middle value, which is $\\frac{a+\\ell}{2}$." }
+    ],
+    "related": ["sum-consecutive", "sum-odd-numbers"]
+  },
+  {
+    "id": "multiply-near-100",
+    "title": "Multiply two numbers near 100",
+    "category": "mental-arithmetic",
+    "difficulty": 2,
+    "tags": ["multiplication", "base", "vedic"],
+    "statement": "With deficits $x = 100-a$ and $y = 100-b$: $ab = 100(100-x-y) + xy$. Carry if $xy \\geq 100$.",
+    "examples": [
+      { "prompt": "97 \\times 94", "work": "(100-3-6) \\mid 18 = 91 \\mid 18", "answer": "9118" },
+      { "prompt": "85 \\times 88", "work": "(100-15-12) \\mid 180 = 73 \\mid 180 \\Rightarrow 7480", "answer": "7480" }
+    ],
+    "tutorial": [
+      { "title": "Derivation", "body": "$(100-x)(100-y) = 10000 - 100(x+y) + xy = 100(100-x-y) + xy$." },
+      { "title": "Handling the carry", "body": "If $xy$ has three digits, the hundreds digit carries into the left part: $73 \\mid 180$ becomes $74 \\mid 80$." }
+    ],
+    "related": ["square-near-100", "all-from-9-last-from-10"],
+    "practice": { "generator": "multiplyNear100" },
+    "source": "Vedic arithmetic"
+  }
+]

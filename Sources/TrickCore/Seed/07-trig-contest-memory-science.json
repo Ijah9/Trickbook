@@ -1,0 +1,267 @@
+[
+  {
+    "id": "unit-circle-special-angles",
+    "title": "Special angles from one pattern",
+    "category": "trigonometry",
+    "difficulty": 1,
+    "tags": ["unit-circle", "sine", "cosine"],
+    "statement": "For $0^\\circ, 30^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$, the sine values are $\\frac{\\sqrt0}{2}, \\frac{\\sqrt1}{2}, \\frac{\\sqrt2}{2}, \\frac{\\sqrt3}{2}, \\frac{\\sqrt4}{2}$; cosine is the same list reversed.",
+    "examples": [
+      { "prompt": "\\sin 30^\\circ", "work": "\\frac{\\sqrt1}{2}", "answer": "\\frac12" },
+      { "prompt": "\\cos 60^\\circ", "work": "\\frac{\\sqrt1}{2}", "answer": "\\frac12" }
+    ],
+    "tutorial": [
+      { "title": "Why the pattern", "body": "On the unit circle, the points at these angles come from the $30$-$60$-$90$ and $45$-$45$-$90$ triangles: coordinates $(\\frac{\\sqrt3}{2}, \\frac12)$, $(\\frac{\\sqrt2}{2}, \\frac{\\sqrt2}{2})$, $(\\frac12, \\frac{\\sqrt3}{2})$. Sine is the $y$-coordinate, cosine the $x$-coordinate." },
+      { "title": "Quadrants", "body": "The magnitudes repeat; only the signs change. Use the acronym ASTC (All, Sin, Tan, Cos) for which functions are positive in each quadrant." }
+    ],
+    "related": ["degrees-radians", "sohcahtoa-345"]
+  },
+  {
+    "id": "degrees-radians",
+    "title": "Degrees to radians instantly",
+    "category": "trigonometry",
+    "difficulty": 1,
+    "tags": ["radians", "conversion"],
+    "statement": "Multiply degrees by $\\frac{\\pi}{180}$. Memorize the landmarks: $180^\\circ = \\pi$, $90^\\circ = \\frac{\\pi}{2}$, $60^\\circ = \\frac{\\pi}{3}$, $45^\\circ = \\frac{\\pi}{4}$, $30^\\circ = \\frac{\\pi}{6}$.",
+    "examples": [
+      { "prompt": "135^\\circ", "work": "135 \\cdot \\frac{\\pi}{180} = \\frac{3\\pi}{4}", "answer": "\\frac{3\\pi}{4}" },
+      { "prompt": "\\frac{5\\pi}{6}", "work": "\\frac56 \\cdot 180^\\circ", "answer": "150^\\circ" }
+    ],
+    "tutorial": [
+      { "title": "Why radians", "body": "One radian is the angle that cuts an arc equal to the radius; a full turn is $2\\pi$ radians. The conversion is just the ratio of a half-turn to $\\pi$: $\\frac{180^\\circ}{\\pi}$." },
+      { "title": "Fast reverse", "body": "To go radians to degrees, replace $\\pi$ with $180^\\circ$ and simplify: $\\frac{5\\pi}{6} \\to \\frac{5 \\cdot 180}{6} = 150$." }
+    ],
+    "related": ["unit-circle-special-angles"]
+  },
+  {
+    "id": "sohcahtoa-345",
+    "title": "Sine and cosine from a 3-4-5 triangle",
+    "category": "trigonometry",
+    "difficulty": 1,
+    "tags": ["right-triangle", "pythagoras"],
+    "statement": "SOH-CAH-TOA: $\\sin = \\frac{\\text{opposite}}{\\text{hypotenuse}}$, $\\cos = \\frac{\\text{adjacent}}{\\text{hypotenuse}}$, $\\tan = \\frac{\\text{opposite}}{\\text{adjacent}}$. In a $3$-$4$-$5$ triangle this gives $\\frac35$ and $\\frac45$.",
+    "examples": [
+      { "prompt": "\\sin\\theta \\text{ with opposite } 3, \\text{ hypotenuse } 5", "work": "\\frac35", "answer": "0.6" },
+      { "prompt": "\\tan\\theta \\text{ with legs } 3, 4", "work": "\\frac34", "answer": "0.75" }
+    ],
+    "tutorial": [
+      { "title": "Why only ratios", "body": "Similar triangles have equal angles and proportional sides, so the ratios depend on the angle, not the size of the triangle. That is what makes sine and cosine functions of the angle alone." }
+    ],
+    "related": ["pythagorean-triples", "unit-circle-special-angles", "tangent-is-slope"]
+  },
+  {
+    "id": "tangent-is-slope",
+    "title": "Tangent is a slope",
+    "category": "trigonometry",
+    "difficulty": 2,
+    "tags": ["tangent", "slope", "geometry"],
+    "statement": "$\\tan\\theta$ is the slope of a line making angle $\\theta$ with the horizontal: $m = \\tan\\theta$, so $\\theta = \\arctan m$. Perpendicular lines have slopes multiplying to $-1$, i.e. angles differing by $90^\\circ$.",
+    "examples": [
+      { "prompt": "m = 2", "work": "\\arctan 2", "answer": "\\approx 63.4^\\circ" },
+      { "prompt": "m = 1", "work": "\\arctan 1", "answer": "45^\\circ" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "On the unit circle a direction has components $(\\cos\\theta, \\sin\\theta)$, and slope is rise over run: $\\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta$." },
+      { "title": "Perpendicular check", "body": "Rotating a direction by $90^\\circ$ swaps and negates components, so the slope $\\frac{y}{x}$ becomes $-\\frac{x}{y}$: product $-1$." }
+    ],
+    "related": ["sohcahtoa-345", "slope-ratio"]
+  },
+  {
+    "id": "wlog-symmetry",
+    "title": "Without loss of generality",
+    "category": "contest-math",
+    "difficulty": 2,
+    "tags": ["proof", "symmetry"],
+    "statement": "When a problem's hypotheses and goal are unchanged by reordering the variables, assume an ordering such as $a \\le b \\le c$ to cut the cases.",
+    "examples": [
+      { "prompt": "\\text{Prove } a^2+b^2 \\ge 2ab", "work": "(a-b)^2 \\ge 0", "answer": "\\text{no ordering needed, but WLOG } a \\ge b \\text{ is harmless}" },
+      { "prompt": "\\text{Among 3 numbers, one is the median}", "work": "\\text{WLOG } a \\le b \\le c", "answer": "b \\text{ is the median}" }
+    ],
+    "tutorial": [
+      { "title": "Justify it", "body": "WLOG is only legal if the statement is symmetric: any permutation of a solution is still a solution. Say why in one sentence, or the proof has a gap." },
+      { "title": "When not to", "body": "If the expression is not symmetric (e.g. $a - b$), you cannot reorder freely." }
+    ],
+    "related": ["extremal-principle", "parity-invariant"]
+  },
+  {
+    "id": "extremal-principle",
+    "title": "Pick the extremal object",
+    "category": "contest-math",
+    "difficulty": 3,
+    "tags": ["proof", "extremal"],
+    "statement": "In finite problems, choosing the smallest, largest, closest, or earliest object often gives a contradiction or extra structure that no arbitrary object has.",
+    "examples": [
+      { "prompt": "\\text{Any finite set of points has a convex-hull vertex}", "work": "\\text{pick the lowest, then leftmost}", "answer": "\\text{it is a vertex}" },
+      { "prompt": "\\text{Prove } \\sqrt2 \\text{ irrational}", "work": "\\text{take } \\frac{p}{q} \\text{ in lowest terms}", "answer": "\\text{contradiction: } q \\text{ was minimal}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "A minimal counterexample inherits all the hypotheses but has no smaller counterexample; that often forces a structural contradiction (a factor can be split, a point can be removed, a value can be reduced)." },
+      { "title": "Classic shape", "body": "Assume a counterexample exists; take the one with the least number of something; derive a smaller one. That is infinite descent." }
+    ],
+    "related": ["wlog-symmetry", "pigeonhole"]
+  },
+  {
+    "id": "substitution-simplify",
+    "title": "Substitute to make it familiar",
+    "category": "contest-math",
+    "difficulty": 2,
+    "tags": ["algebra", "substitution"],
+    "statement": "Replace a repeated expression by a new variable, solve the simpler problem, then substitute back.",
+    "examples": [
+      { "prompt": "x + \\frac1x = 3, \\text{ find } x^2 + \\frac{1}{x^2}", "work": "u = x + \\frac1x, u^2 = x^2 + 2 + \\frac{1}{x^2}", "answer": "9 - 2 = 7" },
+      { "prompt": "\\text{Solve } (x^2-2x)^2 - 3(x^2-2x) + 2 = 0", "work": "u = x^2-2x: (u-1)(u-2)=0", "answer": "u = 1, 2" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "A substitution is a change of variables: every solution in $u$ maps back to solutions in $x$. Choose $u$ so the expression becomes quadratic, linear, or symmetric." },
+      { "title": "Remember to go back", "body": "Solve for $u$, then solve each $u$-equation for $x$, and check the domain (denominators, roots)." }
+    ],
+    "related": ["complete-the-square", "small-cases-induction"]
+  },
+  {
+    "id": "small-cases-induction",
+    "title": "Small cases, then induction",
+    "category": "contest-math",
+    "difficulty": 2,
+    "tags": ["induction", "pattern"],
+    "statement": "Compute $n=1,2,3$ to guess a formula, then prove it by induction: base case $P(1)$, and $P(n) \\Rightarrow P(n+1)$.",
+    "examples": [
+      { "prompt": "1+3+\\cdots+(2n-1)", "work": "n=1:1,\\; n=2:4,\\; n=3:9", "answer": "n^2" }
+    ],
+    "tutorial": [
+      { "title": "Why induction is a proof", "body": "The base case starts a chain, and the step says every link implies the next. Together they cover every natural number." },
+      { "title": "Pitfall", "body": "Guessing from small cases is not proof: $n^2+n+41$ is prime for $n=0,\\ldots,39$ but fails at 40. The induction step is what makes it airtight." }
+    ],
+    "related": ["substitution-simplify", "sum-odd-numbers"]
+  },
+  {
+    "id": "chunking",
+    "title": "Chunk long strings",
+    "category": "memory",
+    "difficulty": 1,
+    "tags": ["memory", "chunking"],
+    "statement": "Working memory holds about four chunks, not four items. Group digits or words into 3-4 item chunks and treat each group as one unit.",
+    "examples": [
+      { "prompt": "3141592653", "work": "314 \\, 159 \\, 265 \\, 3", "answer": "4 chunks" },
+      { "prompt": "FBINBACEOCA", "work": "FBI \\, NBA \\, CEO \\, CA", "answer": "4 chunks" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "A chunk is whatever your memory treats as one item. Experts chunk chess positions or code idioms, effectively holding far more information in the same four slots." },
+      { "title": "Practical rule", "body": "Phone numbers, IDs, and prose all benefit: group first, then memorize the groups." }
+    ],
+    "related": ["memory-palace", "spaced-repetition"]
+  },
+  {
+    "id": "memory-palace",
+    "title": "Memory palace",
+    "category": "memory",
+    "difficulty": 2,
+    "tags": ["memory", "mnemonics"],
+    "statement": "Place each item as a vivid image at a location along a familiar route; recall by walking the route in order.",
+    "examples": [
+      { "prompt": "\\text{Shopping list}", "work": "\\text{door: milk flood; kitchen: eggs on the stove}", "answer": "\\text{walk the route}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Spatial and visual memory is much stronger than abstract list memory. Each location acts as a retrieval cue, and the route fixes the order for free." },
+      { "title": "Make it stick", "body": "Exaggerate, add motion, and make items interact with the place. Review the route once after an hour and again the next day." }
+    ],
+    "related": ["chunking", "spaced-repetition"]
+  },
+  {
+    "id": "spaced-repetition",
+    "title": "Spaced repetition",
+    "category": "memory",
+    "difficulty": 1,
+    "tags": ["memory", "learning"],
+    "statement": "Review just before you would forget: expanding intervals such as 1 day, 3 days, 7 days, 14 days beat cramming by a wide margin.",
+    "examples": [
+      { "prompt": "\\text{SM-2 after 'Good'}", "work": "1\\text{d} \\to 6\\text{d} \\to 15\\text{d} \\to 37\\text{d}", "answer": "\\text{expanding intervals}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Memory decays along a forgetting curve, and each successful retrieval at the edge of forgetting flattens the curve. Retrieval practice is more effective than rereading." },
+      { "title": "In this app", "body": "Practice mode schedules each trick with an SM-2 variant: a miss returns in ten minutes, a hit expands the interval." }
+    ],
+    "related": ["chunking", "memory-palace"]
+  },
+  {
+    "id": "pi-mnemonic",
+    "title": "Remember π with a sentence",
+    "category": "memory",
+    "difficulty": 1,
+    "tags": ["mnemonics", "pi"],
+    "statement": "Count the letters of each word: \"May I have a large container of coffee\" gives $3.1415926$.",
+    "examples": [
+      { "prompt": "\\text{May I have a large container of coffee}", "work": "3, 1, 4, 1, 5, 9, 2, 6", "answer": "3.1415926" },
+      { "prompt": "\\text{How I wish I could calculate pi}", "work": "3, 1, 4, 1, 5, 9", "answer": "3.14159" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "The sentence encodes digits in a form your language memory already stores effortlessly. The mnemonic is a chunking device: each word is a chunk for one digit." }
+    ],
+    "related": ["chunking", "memory-palace"]
+  },
+  {
+    "id": "dimensional-analysis",
+    "title": "Cancel units",
+    "category": "physics-chem",
+    "difficulty": 1,
+    "tags": ["units", "conversion"],
+    "statement": "Write conversions as fractions so unwanted units cancel: $\\frac{60\\,\\text{km}}{1\\,\\text{h}} \\cdot \\frac{1000\\,\\text{m}}{1\\,\\text{km}} \\cdot \\frac{1\\,\\text{h}}{3600\\,\\text{s}}$.",
+    "examples": [
+      { "prompt": "60\\,\\text{km/h in m/s}", "work": "60 \\cdot \\frac{1000}{3600}", "answer": "16.7\\,\\text{m/s}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Multiplying by $\\frac{1000\\,\\text{m}}{1\\,\\text{km}}$ is multiplying by 1, so the value is unchanged while the units change. If the units do not cancel to the target, the setup is wrong." },
+      { "title": "Dimension check", "body": "In any equation both sides must have the same units. That catches most algebra slips in physics for free." }
+    ],
+    "related": ["g-ten", "mole-math"]
+  },
+  {
+    "id": "g-ten",
+    "title": "g ≈ 10 for quick physics",
+    "category": "physics-chem",
+    "difficulty": 1,
+    "tags": ["physics", "estimation"],
+    "statement": "Use $g \\approx 10\\,\\text{m/s}^2$ for mental arithmetic: a drop of $h$ metres takes $t \\approx \\sqrt{h/5}$ seconds and reaches $v \\approx 10t\\,\\text{m/s}$.",
+    "examples": [
+      { "prompt": "h = 20\\,\\text{m}", "work": "t = \\sqrt{20/5}", "answer": "\\approx 2\\,\\text{s}" },
+      { "prompt": "t = 3\\,\\text{s}", "work": "h = 5t^2", "answer": "45\\,\\text{m}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "From $h = \\frac12 g t^2$ with $g = 10$: $h = 5t^2$, so $t = \\sqrt{h/5}$ and $v = gt = 10t$. The exact $g$ is $9.81$, so the shortcut is about 2% high." }
+    ],
+    "related": ["dimensional-analysis", "sanity-check-magnitude"]
+  },
+  {
+    "id": "mole-math",
+    "title": "Moles in one line",
+    "category": "physics-chem",
+    "difficulty": 2,
+    "tags": ["chemistry", "stoichiometry"],
+    "statement": "$n = \\frac{m}{M}$ (moles = mass / molar mass), and one mole is $6.02 \\times 10^{23}$ particles. Molar mass comes from the formula's atomic masses in g/mol.",
+    "examples": [
+      { "prompt": "18\\,\\text{g of } H_2O", "work": "M = 2 + 16 = 18", "answer": "1\\,\\text{mol}" },
+      { "prompt": "44\\,\\text{g of } CO_2", "work": "M = 12 + 32 = 44", "answer": "1\\,\\text{mol}" }
+    ],
+    "tutorial": [
+      { "title": "Why it works", "body": "Atomic masses are defined so that one mole of a substance weighs its molar mass in grams: the unit sandwich is $\\frac{\\text{g}}{\\text{g/mol}} = \\text{mol}$." },
+      { "title": "Stoichiometry", "body": "A balanced equation gives mole ratios. Convert mass to moles, apply the ratio, convert back: that is the whole recipe." }
+    ],
+    "related": ["dimensional-analysis", "ph-logs"]
+  },
+  {
+    "id": "ph-logs",
+    "title": "pH is a negative log",
+    "category": "physics-chem",
+    "difficulty": 2,
+    "tags": ["chemistry", "logarithms"],
+    "statement": "$\\text{pH} = -\\log_{10}[H^+]$. One pH unit is a factor of 10 in concentration; two units is 100.",
+    "examples": [
+      { "prompt": "[H^+] = 10^{-3}", "work": "-\\log 10^{-3}", "answer": "\\text{pH } 3" },
+      { "prompt": "\\text{pH difference } 5 \\to 3", "work": "10^{2}", "answer": "100\\times \\text{ more acidic}" }
+    ],
+    "tutorial": [
+      { "title": "Why logs", "body": "Concentrations span many orders of magnitude, so a log scale compresses them to readable numbers. The negative sign makes acidic solutions (high $[H^+]$) have low pH." },
+      { "title": "Quick estimates", "body": "For $[H^+] = 3 \\times 10^{-4}$, pH is $4 - \\log 3 \\approx 3.52$: take the exponent and subtract the log of the leading digit." }
+    ],
+    "related": ["mole-math", "mod-9-clock"]
+  }
+]
