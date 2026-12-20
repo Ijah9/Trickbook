@@ -11,6 +11,8 @@ Native SwiftUI, no Xcode project, no network access, no tracking.
 - **Capture** your own tricks with a full editor (examples, tutorial steps, tags, difficulty, source).
 - **Search** across titles, tags, statements, examples, and tutorials.
 - **Practice** with generated drills, flashcard review, and SM-2 spaced repetition (Again / Hard / Good / Easy).
+- **Collections** for named notebooks (e.g. "Interview prep"), plus favorites and smart lists.
+- **Statistics** with review history, streaks, recall rate, a 7-day due forecast, and category mastery.
 - **Import / export** JSON content packs; the seed corpus restores on demand.
 - **Local-first**: everything lives in `~/Library/Application Support/Trickbook/`.
 

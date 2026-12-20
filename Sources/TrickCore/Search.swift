@@ -3,10 +3,6 @@ import Foundation
 /// Lightweight offline full-text ranking. Every query token must match at
 /// least one field (AND semantics); fields are weighted so titles win.
 public enum TrickSearch {
-    private static let weights: [(keyPath: KeyPath<Trick, String>, weight: Int)] = [
-        (\.title, 12),
-    ]
-
     public static func rank(_ tricks: [Trick], query: String) -> [Trick] {
         let tokens = tokenize(query)
         guard !tokens.isEmpty else { return tricks }

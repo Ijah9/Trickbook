@@ -6,6 +6,8 @@ import TrickCore
 final class LibraryStore: ObservableObject {
     @Published private(set) var tricks: [Trick] = []
     @Published private(set) var reviews: [String: ReviewState] = [:]
+    @Published private(set) var collections: [TrickCollection] = []
+    @Published private(set) var history: [ReviewEvent] = []
     @Published var selectedTrickID: Trick.ID?
     @Published var lastError: String?
 
@@ -13,6 +15,8 @@ final class LibraryStore: ObservableObject {
 
     private var libraryURL: URL { home.appendingPathComponent("library.json") }
     private var reviewsURL: URL { home.appendingPathComponent("reviews.json") }
+    private var collectionsURL: URL { home.appendingPathComponent("collections.json") }
+    private var historyURL: URL { home.appendingPathComponent("history.json") }
 
     init(home: URL? = nil) {
         self.home = home ?? Self.defaultHome()
@@ -48,6 +52,14 @@ final class LibraryStore: ObservableObject {
            let decoded = try? Self.decoder.decode([String: ReviewState].self, from: data) {
             reviews = decoded
         }
+        if let data = try? Data(contentsOf: collectionsURL),
+           let decoded = try? Self.decoder.decode([TrickCollection].self, from: data) {
+            collections = decoded
+        }
+        if let data = try? Data(contentsOf: historyURL),
+           let decoded = try? Self.decoder.decode([ReviewEvent].self, from: data) {
+            history = decoded
+        }
         if selectedTrickID == nil { selectedTrickID = tricks.first?.id }
     }
 
@@ -79,6 +91,28 @@ final class LibraryStore: ObservableObject {
         }
     }
 
+    private func persistCollections() {
+        do {
+            let data = try Self.encoder.encode(collections)
+            try data.write(to: collectionsURL, options: .atomic)
+        } catch {
+            lastError = "Could not save collections: \(error.localizedDescription)"
+        }
+    }
+
+    private func persistHistory() {
+        do {
+            // Keep the log bounded; it is a learning aid, not an archive.
+            if history.count > 10_000 {
+                history.removeFirst(history.count - 10_000)
+            }
+            let data = try Self.encoder.encode(history)
+            try data.write(to: historyURL, options: .atomic)
+        } catch {
+            lastError = "Could not save practice statistics: \(error.localizedDescription)"
+        }
+    }
+
     // MARK: Queries
 
     func trick(id: Trick.ID) -> Trick? {
@@ -95,7 +129,7 @@ final class LibraryStore: ObservableObject {
 
     func dueTricks(now: Date = Date()) -> [Trick] {
         tricks
-            .filter { SpacedRepetition.isDue(reviewState(for: $0.id), now: now) }
+            .filter { reviews[$0.id] != nil && SpacedRepetition.isDue(reviewState(for: $0.id), now: now) }
             .sorted { a, b in
                 let da = reviewState(for: a.id).due
                 let db = reviewState(for: b.id).due
@@ -104,7 +138,10 @@ final class LibraryStore: ObservableObject {
     }
 
     func dueCount(now: Date = Date()) -> Int {
-        tricks.reduce(0) { $0 + (SpacedRepetition.isDue(reviewState(for: $1.id), now: now) ? 1 : 0) }
+        tricks.reduce(0) { partial, trick in
+            guard reviews[trick.id] != nil else { return partial }
+            return partial + (SpacedRepetition.isDue(reviewState(for: trick.id), now: now) ? 1 : 0)
+        }
     }
 
     func categoryCounts() -> [String: Int] {
@@ -143,14 +180,68 @@ final class LibraryStore: ObservableObject {
     func delete(id: Trick.ID) {
         tricks.removeAll { $0.id == id }
         reviews[id] = nil
+        for index in collections.indices {
+            collections[index].trickIDs.removeAll { $0 == id }
+        }
         if selectedTrickID == id { selectedTrickID = tricks.first?.id }
         persistLibrary()
         persistReviews()
+        persistCollections()
     }
 
     func review(id: Trick.ID, grade: ReviewGrade, now: Date = Date()) {
         reviews[id] = SpacedRepetition.review(reviewState(for: id), grade: grade, now: now)
+        history.append(ReviewEvent(trickID: id, grade: grade.rawValue, date: now))
         persistReviews()
+        persistHistory()
+    }
+
+    // MARK: Collections
+
+    func collection(id: TrickCollection.ID) -> TrickCollection? {
+        collections.first { $0.id == id }
+    }
+
+    @discardableResult
+    func createCollection(named name: String) -> TrickCollection {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let collection = TrickCollection(name: trimmed.isEmpty ? "Untitled Collection" : trimmed)
+        collections.append(collection)
+        collections.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        persistCollections()
+        return collection
+    }
+
+    func renameCollection(id: TrickCollection.ID, to name: String) {
+        guard let index = collections.firstIndex(where: { $0.id == id }) else { return }
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        collections[index].name = trimmed
+        collections.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        persistCollections()
+    }
+
+    func deleteCollection(id: TrickCollection.ID) {
+        collections.removeAll { $0.id == id }
+        persistCollections()
+    }
+
+    func toggle(_ trickID: Trick.ID, in collectionID: TrickCollection.ID) {
+        guard let index = collections.firstIndex(where: { $0.id == collectionID }) else { return }
+        if let position = collections[index].trickIDs.firstIndex(of: trickID) {
+            collections[index].trickIDs.remove(at: position)
+        } else {
+            collections[index].trickIDs.append(trickID)
+        }
+        persistCollections()
+    }
+
+    func contains(_ trickID: Trick.ID, in collectionID: TrickCollection.ID) -> Bool {
+        collection(id: collectionID)?.trickIDs.contains(trickID) ?? false
+    }
+
+    func tricks(in collection: TrickCollection) -> [Trick] {
+        collection.trickIDs.compactMap { trick(id: $0) }
     }
 
     @discardableResult

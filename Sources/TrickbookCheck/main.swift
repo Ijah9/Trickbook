@@ -158,6 +158,48 @@ do {
     check(decoded.tricks.first == packed, "pack round trip")
 }
 
+// MARK: Statistics
+
+section("statistics")
+do {
+    let calendar = Calendar(identifier: .gregorian)
+    let now = Date(timeIntervalSince1970: 1_700_000_000)
+    let t1 = Trick(id: "s1", title: "S1", category: "algebra", statement: "x")
+    let t2 = Trick(id: "s2", title: "S2", category: "geometry", statement: "y")
+    let history = [
+        ReviewEvent(trickID: "s1", grade: 4, date: now),
+        ReviewEvent(trickID: "s1", grade: 1, date: calendar.date(byAdding: .day, value: -1, to: now)!),
+        ReviewEvent(trickID: "s2", grade: 5, date: calendar.date(byAdding: .day, value: -2, to: now)!),
+    ]
+    let states = [
+        "s1": ReviewState(intervalDays: 1, repetitions: 1, due: now, lastReviewed: now),
+        "s2": ReviewState(intervalDays: 1, repetitions: 1,
+                          due: calendar.date(byAdding: .day, value: 2, to: now)!, lastReviewed: now),
+    ]
+    let summary = PracticeStatistics.summarize(
+        history: history, reviews: states, tricks: [t1, t2], now: now, calendar: calendar
+    )
+    check(summary.totalReviews == 3, "total reviews")
+    check(summary.uniqueTricks == 2, "unique tricks")
+    check(summary.streakDays == 3, "streak across three days, got \(summary.streakDays)")
+    check(abs(summary.accuracy - 2.0 / 3.0) < 0.0001, "accuracy counts a fail correctly")
+    check(summary.dueNow == 1, "only s1 is due now, got \(summary.dueNow)")
+    check(summary.reviewsByDay.count == 14, "14-day review window")
+    check(summary.reviewsByDay.last?.count == 1, "today's review count")
+    check(summary.dueForecast.count == 7, "7-day forecast")
+    check(summary.dueForecast.first?.count == 1, "s1 due today")
+    check(summary.dueForecast[2].count == 1, "s2 due in two days")
+    check(summary.categories.first(where: { $0.id == "algebra" })?.reviewed == 1, "algebra progress")
+
+    let empty = PracticeStatistics.summarize(history: [], reviews: [:], tricks: [], now: now)
+    check(empty.totalReviews == 0 && empty.streakDays == 0, "empty summary")
+
+    let collection = TrickCollection(name: "Interview", trickIDs: ["a", "b"])
+    let collectionData = try JSONEncoder().encode(collection)
+    check(try JSONDecoder().decode(TrickCollection.self, from: collectionData) == collection,
+          "collection round trip")
+}
+
 // MARK: Summary
 
 print("")

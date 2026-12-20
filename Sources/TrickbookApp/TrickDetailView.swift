@@ -102,6 +102,25 @@ struct TrickDetailView: View {
                           systemImage: trick.isFavorite ? "star.fill" : "star")
                 }
                 .help("Toggle favorite")
+                Menu {
+                    if store.collections.isEmpty {
+                        Text("No collections yet")
+                    } else {
+                        ForEach(store.collections) { collection in
+                            Button {
+                                store.toggle(trick.id, in: collection.id)
+                            } label: {
+                                Label(
+                                    collection.name,
+                                    systemImage: store.contains(trick.id, in: collection.id) ? "checkmark" : "folder"
+                                )
+                            }
+                        }
+                    }
+                } label: {
+                    Label("Collections", systemImage: "folder.badge.plus")
+                }
+                .help("Add to a collection")
                 Button(action: onPractice) {
                     Label("Practice", systemImage: "graduationcap")
                 }

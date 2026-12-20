@@ -97,7 +97,7 @@ struct PracticeView: View {
                                 .font(.callout)
                                 .foregroundStyle(.secondary)
                         }
-                    } else if mode == .flashcards {
+                    } else {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(trick.title).font(.title.bold())
                             Text("Recall the statement, when it applies, and a quick example.")
@@ -105,8 +105,6 @@ struct PracticeView: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 8)
-                    } else {
-                        MathRichText(text: trick.statement, fontSize: 18)
                     }
 
                     if revealed {
@@ -152,7 +150,7 @@ struct PracticeView: View {
                     }
                 } else {
                     Text("Tutorial").font(.headline)
-                    if mode == .flashcards {
+                    if problem == nil {
                         MathRichText(text: trick.statement, fontSize: 16)
                     }
                     ForEach(Array(trick.tutorial.enumerated()), id: \.offset) { _, step in
