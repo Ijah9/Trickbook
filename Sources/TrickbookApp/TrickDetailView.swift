@@ -1,5 +1,7 @@
+import AppKit
 import SwiftUI
 import TrickCore
+import UniformTypeIdentifiers
 
 struct TrickDetailView: View {
     @EnvironmentObject private var store: LibraryStore
@@ -121,6 +123,13 @@ struct TrickDetailView: View {
                     Label("Collections", systemImage: "folder.badge.plus")
                 }
                 .help("Add to a collection")
+                Menu {
+                    Button("Copy as Markdown") { copyMarkdown() }
+                    Button("Export Markdown…") { exportMarkdown() }
+                } label: {
+                    Label("Share", systemImage: "square.and.arrow.up")
+                }
+                .help("Share this trick")
                 Button(action: onPractice) {
                     Label("Practice", systemImage: "graduationcap")
                 }
@@ -218,6 +227,21 @@ struct TrickDetailView: View {
             }
         }
         .padding(.top, 4)
+    }
+
+    private func copyMarkdown() {
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(trick.markdown(), forType: .string)
+    }
+
+    private func exportMarkdown() {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [UTType(filenameExtension: "md") ?? .plainText]
+        panel.nameFieldStringValue = "\(trick.id).md"
+        panel.title = "Export Trick as Markdown"
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        try? trick.markdown().write(to: url, atomically: true, encoding: .utf8)
     }
 }
 

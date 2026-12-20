@@ -14,6 +14,7 @@ Native SwiftUI, no Xcode project, no network access, no tracking.
 - **Collections** for named notebooks (e.g. "Interview prep"), plus favorites and smart lists.
 - **Statistics** with review history, streaks, recall rate, a 7-day due forecast, and category mastery.
 - **Import / export** JSON content packs; the seed corpus restores on demand.
+- **Share**: copy or export a trick as Markdown, or export the whole library.
 - **Local-first**: everything lives in `~/Library/Application Support/Trickbook/`.
 
 ## Build

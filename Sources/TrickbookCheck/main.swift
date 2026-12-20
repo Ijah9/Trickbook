@@ -200,6 +200,31 @@ do {
           "collection round trip")
 }
 
+// MARK: Markdown export
+
+section("markdown export")
+do {
+    let trick = Trick(
+        id: "md",
+        title: "Sample Trick",
+        category: "algebra",
+        difficulty: 2,
+        tags: ["tag"],
+        statement: "$x^2$",
+        examples: [TrickExample(prompt: "$2+2$", work: "add", answer: "$4$")],
+        tutorial: [TutorialStep(title: "Why", body: "$2+2=4$")],
+        pitfalls: ["mind the sign"],
+        source: "Folklore"
+    )
+    let markdown = trick.markdown()
+    check(markdown.hasPrefix("# Sample Trick"), "markdown title")
+    check(markdown.contains("## Examples"), "markdown examples heading")
+    check(markdown.contains("Answer: $4$"), "markdown answer")
+    check(markdown.contains("## Tutorial"), "markdown tutorial")
+    check(markdown.contains("Source: Folklore"), "markdown source")
+    check([trick, trick].markdown().contains("\n---\n"), "library markdown separator")
+}
+
 // MARK: Summary
 
 print("")

@@ -292,6 +292,10 @@ final class LibraryStore: ObservableObject {
         try data.write(to: url, options: .atomic)
     }
 
+    func exportMarkdown(to url: URL) throws {
+        try tricks.markdown().write(to: url, atomically: true, encoding: .utf8)
+    }
+
     // MARK: Helpers
 
     static func slug(_ text: String) -> String {

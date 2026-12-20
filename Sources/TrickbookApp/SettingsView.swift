@@ -22,6 +22,7 @@ struct SettingsView: View {
                     }
                 }
                 Button("Export Library…") { exportLibrary() }
+                Button("Export as Markdown…") { exportMarkdown() }
                 Button("Import Content Pack…") { importPack() }
                 Button("Restore Seed Content") {
                     let count = store.restoreSeedContent()
@@ -74,6 +75,20 @@ struct SettingsView: View {
         do {
             let result = try store.importPack(from: url)
             message = "Imported \(result.added) new and \(result.updated) updated tricks."
+        } catch {
+            message = error.localizedDescription
+        }
+    }
+
+    private func exportMarkdown() {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [UTType(filenameExtension: "md") ?? .plainText]
+        panel.nameFieldStringValue = "trickbook-library.md"
+        panel.title = "Export Library as Markdown"
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try store.exportMarkdown(to: url)
+            message = "Exported \(store.tricks.count) tricks as Markdown."
         } catch {
             message = error.localizedDescription
         }

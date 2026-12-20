@@ -89,6 +89,7 @@ struct EditorView: View {
                             .foregroundStyle(.secondary)
                         Spacer()
                         Button(role: .destructive) {
+                            guard draft.examples.indices.contains(index) else { return }
                             draft.examples.remove(at: index)
                         } label: {
                             Image(systemName: "trash")
@@ -121,6 +122,7 @@ struct EditorView: View {
                             .foregroundStyle(.secondary)
                         Spacer()
                         Button(role: .destructive) {
+                            guard draft.tutorial.indices.contains(index) else { return }
                             draft.tutorial.remove(at: index)
                         } label: {
                             Image(systemName: "trash")
@@ -151,6 +153,7 @@ struct EditorView: View {
                 HStack {
                     TextField("Pitfall", text: $draft.pitfalls[index])
                     Button(role: .destructive) {
+                        guard draft.pitfalls.indices.contains(index) else { return }
                         draft.pitfalls.remove(at: index)
                     } label: {
                         Image(systemName: "trash")
